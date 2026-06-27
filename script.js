@@ -374,6 +374,6 @@ async function downloadEstimatePDF() {
 
     pdf.addImage(img, "PNG", 10, 10, pageWidth, pageHeight);
 
-    pdf.save(`Estimate_${customer}.pdf`);
+    pdf.save(`Bill_${customer}.pdf`);
 
 }

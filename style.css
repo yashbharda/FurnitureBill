@@ -1,0 +1,342 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f8f4ee;
+    min-height:100vh;
+    color:#3e2723;
+}
+
+.container{
+    max-width:1200px;
+    width:100%;
+}
+
+/* ===========================
+   Header
+=========================== */
+
+.header-card{
+    background:linear-gradient(135deg,#5d4037,#3e2723);
+    color:#fff;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.header-card h1{
+    font-size:40px;
+    font-weight:700;
+}
+
+.header-card p{
+    font-size:18px;
+    margin-top:8px;
+}
+
+/* ===========================
+   Card
+=========================== */
+
+.card-box{
+    background:#fff;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    border:1px solid #eee;
+    margin-bottom:25px;
+}
+
+.section-title{
+    font-weight:700;
+    margin-bottom:20px;
+    color:#5d4037;
+}
+
+/* ===========================
+   Label
+=========================== */
+
+label{
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+/* ===========================
+   Input
+=========================== */
+
+.form-control,
+.form-select{
+    border-radius:15px;
+    min-height:52px;
+    border:1px solid #ddd;
+    font-size:16px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#8d6e63;
+    box-shadow:none;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.add-btn,
+.summary-btn{
+    width:100%;
+    background:linear-gradient(135deg,#795548,#5d4037);
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:15px;
+    font-size:18px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.add-btn:hover,
+.summary-btn:hover{
+    background:#4e342e;
+    color:#fff;
+}
+
+.summary-btn i{
+    margin-right:8px;
+}
+
+/* ===========================
+   Table
+=========================== */
+
+.table{
+    margin-top:10px;
+}
+
+.table thead{
+    background:#5d4037;
+    color:#fff;
+}
+
+.table thead th{
+    padding:15px;
+    white-space:nowrap;
+}
+
+.table td{
+    vertical-align:middle;
+}
+
+.table tbody tr{
+    transition:.3s;
+}
+
+.table tbody tr:hover{
+    background:#f5f5f5;
+}
+
+/* ===========================
+   Summary
+=========================== */
+
+.summary-box{
+    background:linear-gradient(135deg,#6d4c41,#4e342e);
+    color:white;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.summary-box h4{
+    font-weight:700;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:18px 0;
+    gap:15px;
+    font-size:18px;
+}
+
+.summary-row input{
+    width:120px !important;
+}
+
+#grandTotal,
+#finalTotal{
+    font-size:24px;
+    font-weight:700;
+}
+
+/* ===========================
+   Delete Button
+=========================== */
+
+.btn-danger{
+    border-radius:10px;
+}
+
+/* ===========================
+   Tablet
+=========================== */
+
+@media (max-width:768px){
+
+.container{
+    padding:12px;
+}
+
+.header-card{
+    padding:22px;
+    border-radius:18px;
+}
+
+.header-card h1{
+    font-size:28px;
+}
+
+.header-card p{
+    font-size:14px;
+}
+
+.card-box{
+    padding:18px;
+    border-radius:18px;
+}
+
+.section-title{
+    font-size:20px;
+}
+
+.form-control,
+.form-select{
+    min-height:48px;
+    font-size:15px;
+}
+
+.add-btn,
+.summary-btn{
+    min-height:48px;
+    font-size:16px;
+}
+
+.table{
+    font-size:14px;
+}
+
+.table th,
+.table td{
+    white-space:nowrap;
+}
+
+.summary-box{
+    margin-top:20px;
+    padding:20px;
+    border-radius:18px;
+}
+
+.summary-row{
+    font-size:16px;
+}
+
+.summary-row input{
+    width:90px !important;
+}
+
+#grandTotal,
+#finalTotal{
+    font-size:20px;
+}
+
+}
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media (max-width:576px){
+
+.header-card{
+    padding:18px;
+}
+
+.header-card h1{
+    font-size:23px;
+}
+
+.header-card p{
+    font-size:13px;
+}
+
+.card-box{
+    padding:15px;
+}
+
+.section-title{
+    font-size:18px;
+}
+
+.form-control,
+.form-select{
+    min-height:45px;
+    font-size:15px;
+}
+
+.table{
+    font-size:12px;
+}
+
+.summary-box{
+    padding:18px;
+}
+
+.summary-row{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+    font-size:15px;
+}
+
+.summary-row input{
+    width:100% !important;
+}
+
+#grandTotal,
+#finalTotal{
+    font-size:18px;
+}
+
+.add-btn,
+.summary-btn{
+    font-size:15px;
+}
+
+}
+
+/* ===========================
+   Extra Small Mobile
+=========================== */
+
+@media (max-width:360px){
+
+.header-card h1{
+    font-size:20px;
+}
+
+.header-card p{
+    font-size:12px;
+}
+
+.table{
+    font-size:11px;
+}
+
+}

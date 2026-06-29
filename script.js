@@ -1,5 +1,8 @@
 let items = [];
 
+// Auto Bill Number
+let billNo = parseInt(localStorage.getItem("billNo")) || 1001;
+
 const table = document.getElementById("estimateTable");
 
 // Elements
@@ -7,11 +10,7 @@ const entryMode = document.getElementById("entryMode");
 const heightBox = document.getElementById("heightBox");
 const widthBox = document.getElementById("widthBox");
 const amountBox = document.getElementById("amountBox");
-const multiplierBox = document.getElementById("multiplierBox");
 const qtyBox = document.getElementById("qtyBox");
-
-const furnitureSelect = document.getElementById("furniture");
-const customFurnitureBox = document.getElementById("customFurnitureBox");
 
 // =========================
 // SHOW / HIDE FIELDS
@@ -24,16 +23,9 @@ function toggleFields() {
     heightBox.style.display = "none";
     widthBox.style.display = "none";
     amountBox.style.display = "none";
-    multiplierBox.style.display = "none";
     qtyBox.style.display = "none";
 
-    furnitureSelect.parentElement.style.display = "block";
-    customFurnitureBox.style.display = "none";
-
     if (mode === "calculation") {
-
-        furnitureSelect.parentElement.style.display = "block";
-        customFurnitureBox.style.display = "none";
 
         heightBox.style.display = "block";
         widthBox.style.display = "block";
@@ -41,17 +33,10 @@ function toggleFields() {
     }
 
     else if (mode === "fixed") {
-
-        furnitureSelect.parentElement.style.display = "none";
-        customFurnitureBox.style.display = "block";
-
         amountBox.style.display = "block";
     }
 
     else if (mode === "multiplier") {
-
-        furnitureSelect.parentElement.style.display = "none";
-        customFurnitureBox.style.display = "block";
 
         amountBox.style.display = "block";
         qtyBox.style.display = "block";
@@ -142,18 +127,8 @@ function deleteItem(index) {
     const mode =
         document.getElementById("entryMode").value;
 
-    let furniture = "";
-
-    if (mode === "calculation") {
-
-        furniture =
-            document.getElementById("furniture").value;
-
-    } else {
-
-        furniture =
-            document.getElementById("customFurniture").value;
-    }
+    const furniture =
+    document.getElementById("furniture").value.trim();
 
     const rate =
         parseFloat(document.getElementById("rate").value) || 0;
@@ -169,9 +144,6 @@ function deleteItem(index) {
 
     const fixedAmount =
         parseFloat(document.getElementById("fixedAmount").value) || 0;
-
-    const multiplier =
-        parseInt(document.getElementById("multiplier").value) || 1;
 
     if (furniture === "") {
 
@@ -277,15 +249,13 @@ function deleteItem(index) {
 
 // Reset All Fields
 
-document.getElementById("furniture").selectedIndex = 0;
-document.getElementById("customFurniture").value = "";
+document.getElementById("furniture").value = "";
 
 document.getElementById("height").value = "";
 document.getElementById("width").value = "";
 
 document.getElementById("fixedAmount").value = "";
 
-document.getElementById("multiplier").value = "1";
 document.getElementById("qty").value = "1";
 
 // Entry Mode reset
@@ -298,11 +268,16 @@ async function downloadEstimatePDF() {
     const customer =
         document.getElementById("customerName").value || "-";
 
+    const currentBillNo = billNo;
+
     const upad =
         parseFloat(document.getElementById("upad").value) || 0;
 
     document.getElementById("pdfCustomer").innerHTML =
         "<b>Customer :</b> " + customer;
+
+    document.getElementById("pdfBillNo").innerHTML =
+    "<b>Bill No :</b> " + currentBillNo;
 
     document.getElementById("pdfDate").innerHTML =
         "<b>Date :</b> " +
@@ -376,4 +351,36 @@ async function downloadEstimatePDF() {
 
     pdf.save(`Bill_${customer}.pdf`);
 
+    billNo++;
+
+    localStorage.setItem("billNo", billNo);
+
+}
+
+function newBill() {
+
+    if (!confirm("નવું બિલ શરૂ કરવું છે?")) {
+        return;
+    }
+
+    // Table Clear
+    items = [];
+    updateTable();
+
+    // Reset Inputs
+    document.getElementById("customerName").value = "";
+    document.getElementById("rate").value = "";
+    document.getElementById("furniture").value = "";
+    document.getElementById("height").value = "";
+    document.getElementById("width").value = "";
+    document.getElementById("fixedAmount").value = "";
+    document.getElementById("qty").value = "1";
+    document.getElementById("upad").value = "0";
+
+    // Reset Entry Mode
+    document.getElementById("entryMode").value = "calculation";
+    toggleFields();
+
+    // Cursor Customer Name પર લઈ જવો
+    document.getElementById("customerName").focus();
 }

@@ -75,31 +75,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     <div class="row">
 
         <div class="col-md-6 mb-3">
-            <label>Furniture Name</label>
+    <label>Furniture Name</label>
 
-            <select id="furniture" class="form-select">
-
-                <option value="">Select Furniture</option>
-
-                <option>કિચન</option>
-                <option>કિચન કબાટ</option>
-                <option>કબાટ</option>
-                <option>પેનલ</option>
-                <option>કાંધી</option>
-                <option>માળિયું</option>
-                <option>ટીવી યુનિટ</option>
-                <option>પલંગ</option>
-                <option>ડ્રેસિંગ ટેબલ</option>
-                <option>મંદિર</option>
-                <option>સ્ટડી ટેબલ</option>
-                <option>સોફા</option>
-                <option>ડાઇનિંગ ટેબલ</option>
-                <option>દરવાજા </option>
-                <option>સેફ્ટી ડોર</option>
-                <option>ગેંડી બોક્ષ</option>
-
-            </select>
-        </div>
+    <input
+        type="text"
+        id="furniture"
+        class="form-control"
+        placeholder="Furniture Name દાખલ કરો">
+</div>
 
         <div class="col-md-6 mb-3">
 
@@ -122,18 +105,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
             </select>
 
         </div>
-        <div class="col-md-6 mb-3" id="customFurnitureBox">
-
-    <label>Furniture Name</label>
-
-    <input
-        type="text"
-        id="customFurniture"
-        class="form-control"
-        placeholder="Enter Furniture Name">
-
-</div>
-
     </div>
 
     <div class="row">
@@ -184,20 +155,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
             <input
                 type="number"
                 id="fixedAmount"
-                class="form-control">
-
-        </div>
-
-        <!-- Multiplier -->
-        <div class="col-md-3 mb-3" id="multiplierBox">
-
-            <label>Multiplier</label>
-
-            <input
-                type="number"
-                id="multiplier"
-                value="1"
-                min="1"
                 class="form-control">
 
         </div>
@@ -307,6 +264,15 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
                 </button>
 
+                <button
+                    class="btn btn-warning mt-2 w-100"
+                    onclick="newBill()">
+
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    New Bill
+
+                </button>
+
             </div>
 
         </div>
@@ -324,6 +290,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
     <div style="display:flex;justify-content:space-between;margin-top:20px;">
         <span id="pdfCustomer"></span>
+        <span id="pdfBillNo"></span>
         <span id="pdfDate"></span>
     </div>
 
@@ -346,12 +313,12 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="NotoSansGujarati-VariableFont_wdth,wght.ttf"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
 <script src="script.js"></script>
 
 </body>
